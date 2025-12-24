@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: scribd-downloader
+    env: python
+    buildCommand: pip install -r requirements.txt && apt-get update && apt-get install -y google-chrome-stable chromium-chromedriver
+    startCommand: python app.py
+    envVars:
+      - key: PORT
+        value: 5000
+      - key: PYTHON_VERSION
+        value: 3.11.0
+
